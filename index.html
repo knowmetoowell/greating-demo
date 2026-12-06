@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#8b890a" />
+    <meta name="description" content="그리팅몰 홈 화면을 참고해 구현한 로컬 데모입니다." />
+    <title>건강마켓 | 그리팅 로컬 데모</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문 바로가기</a>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 4h3l2.8 10h10.6L21 7H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="18" cy="19" r="1.4"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </svg>
+    <header class="site-header">
+      <div class="frame">
+        <nav class="utilities" aria-label="회원 메뉴"></nav>
+        <div class="brand-row">
+          <a class="brand" href="/" data-route aria-label="그리팅 홈">GRE<span>A</span>TING</a>
+          <div class="market-switch" role="group" aria-label="서비스 선택">
+            <a class="active" href="/" data-route aria-current="true">건강마켓</a>
+            <a href="/care" data-route>식단관리</a>
+          </div>
+          <form class="search" role="search">
+            <label class="sr-only" for="search-input">상품 검색</label>
+            <input id="search-input" type="search" maxlength="100" placeholder="건강을 쉽게, 그리팅" />
+            <button type="submit" aria-label="검색"><svg class="icon"><use href="#i-search"/></svg></button>
+          </form>
+          <a class="shipping" href="/shipping" data-route><strong>새벽</strong> · 택배 배송안내</a>
+          <a class="cart" href="/cart" data-route aria-label="장바구니, 상품 0개">
+            <svg class="icon"><use href="#i-cart"/></svg><span class="cart-count" aria-hidden="true">0</span>
+          </a>
+        </div>
+        <nav class="main-nav" aria-label="주요 메뉴">
+          <div class="category-wrap">
+            <button class="category-trigger" type="button" aria-expanded="false" aria-controls="category-menu">
+              <svg class="icon"><use href="#i-menu"/></svg> 카테고리
+            </button>
+            <div id="category-menu" class="category-menu" hidden></div>
+          </div>
+          <div class="nav-links"></div>
+        </nav>
+        <nav class="mobile-utilities" aria-label="모바일 회원 메뉴"></nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="home-page">
+      <h1 class="sr-only">그리팅 건강마켓</h1>
+      <section class="hero" aria-label="추천 기획전">
+        <div class="hero-window">
+          <div class="frame hero-stage" id="hero-slides"></div>
+          <div class="frame hero-arrows">
+            <button type="button" data-step="-1" aria-label="이전 배너"><svg class="icon"><use href="#i-left"/></svg></button>
+            <button type="button" data-step="1" aria-label="다음 배너"><svg class="icon"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="frame hero-controls">
+          <div class="hero-indicator" aria-label="배너 선택"></div>
+          <button class="autoplay" type="button" aria-label="배너 자동 재생 일시 정지"></button>
+          <span class="hero-counter" aria-hidden="true"></span>
+        </div>
+      </section>
+      <section class="frame shortcuts" aria-label="카테고리 바로가기">
+        <div class="quick-row" id="featured-shortcuts"></div>
+        <div class="quick-row" id="category-shortcuts"></div>
+      </section>
+      <section class="frame catalog" id="catalog" aria-labelledby="catalog-title">
+        <p class="eyebrow">오늘 뭐 먹지?</p>
+        <div class="catalog-heading">
+          <h2 id="catalog-title">지금 많이 찾는 메뉴</h2>
+          <a href="/shop" data-route>전체 보기 <svg class="icon"><use href="#i-right"/></svg></a>
+        </div>
+        <div class="catalog-filters" aria-label="상품 필터"></div>
+        <p class="sr-only" id="result-status" role="status"></p>
+        <div class="product-grid"></div>
+      </section>
+      <div id="home-sections"></div>
+      </div>
+      <div id="shop-page" class="frame shop-page" hidden></div>
+    </main>
+    <footer>
+      <div class="frame footer-inner">
+        <div><strong>GREATING</strong><p>공개 홈 화면을 참고해 만든 로컬 데모입니다.</p></div>
+        <nav class="footer-links" aria-label="하단 메뉴">
+          <a href="/lounge/brand" data-route>브랜드 소개</a>
+          <a href="/help/partners" data-route>제휴문의</a>
+          <a href="/help" data-route>고객센터</a>
+          <a href="#main">맨 위로 ↑</a>
+        </nav>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
